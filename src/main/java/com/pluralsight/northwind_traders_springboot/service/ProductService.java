@@ -9,8 +9,11 @@ import java.util.*;
 @Service
 public class ProductService {
     private final ProductRepository productRepository;
-    public ProductService(ProductRepository productRepository) {
+    private final DiscountService discountService;
+    public ProductService(ProductRepository productRepository, DiscountService discountService) {
         this.productRepository = productRepository;
+        this.discountService = discountService;
+        System.out.println("ProductService is using the " +discountService.getName() + " discount (" + discountService.getPercentage() + "%)");
     }
 
     public List<Product> getAllProducts() {
